@@ -1,0 +1,35 @@
+# Prism
+
+[Skip to content](https://prism.echolabs.dev/#VPContent)
+[Prism](https://prism.echolabs.dev/)
+[Home](https://prism.echolabs.dev/)
+[Docs](https://prism.echolabs.dev/getting-started/introduction.html)
+[Sponsor](https://github.com/sponsors/sixlive)
+Appearance
+
+# Prism
+Laravel x LLMs
+Prism is a powerful Laravel package for integrating Large Language Models (LLMs) into your applications.
+[Get Started](https://prism.echolabs.dev/getting-started/introduction.html)
+[Sponsor](https://github.com/sponsors/sixlive)
+[Github](https://github.com/prism-php/prism)
+
+## Elegant Provider Integrations
+Seamlessly switch between AI providers like OpenAI, Anthropic, and Ollama with a clean, expressive syntax you'll love.
+
+## Fluent Text Generation API
+Craft AI-powered text with an intuitive, chainable API that feels right at home in your Laravel projects.
+
+## Seamless Tool Integration
+Empower your AI with custom tools and external APIs, extending its capabilities with Laravel-like simplicity.
+
+## Structured Output Handling
+Transform AI responses into strongly-typed data with schema validation and rich object mapping - perfect for building robust APIs and applications.
+
+## First-Class Testing Support
+Write confident code with our comprehensive testing utilities, including response faking and detailed assertion helpers that make unit testing a breeze.
+
+## Multi-Modal Capabilities
+Work with text, images, and audio seamlessly using the same elegant API, enabling rich understanding and context-aware responses across all media types.
+Released under the MIT License.
+Copyright © 2024-present TJ Miller

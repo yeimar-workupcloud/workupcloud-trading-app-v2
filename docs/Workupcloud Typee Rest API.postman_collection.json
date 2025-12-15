@@ -1,0 +1,2879 @@
+{
+	"info": {
+		"_postman_id": "bbc39a35-9180-422a-b3fa-255bab03cd35",
+		"name": "Workupcloud Typee Rest API",
+		"description": "# Workupcloud Trading App API v1\n\nA comprehensive RESTful API for financial market analysis and trading operations. This API provides real-time market data, AI-powered insights, portfolio management, and intelligent trading assistance.\n\n## 🚀 Key Features\n\n- **Stock Market Data**: Real-time quotes, historical prices, and comprehensive ticker information\n    \n- **Portfolio Management**: Create and manage watchlists to track multiple stocks\n    \n- **AI-Powered Insights**: Generate detailed market analysis and trading recommendations using advanced AI models\n    \n- **Smart Alerts**: Set up price and market condition alerts with customizable notifications\n    \n- **Financial News**: Access curated financial news with sentiment analysis\n    \n- **AI Copilot**: Interactive trading assistant with natural language processing and command execution\n    \n- **System Monitoring**: Track background jobs and system operations\n    \n\n## 📋 API Architecture\n\nThis API follows RESTful principles with:\n\n- **JSON:API** compliant responses\n    \n- **HATEOAS** (Hypermedia as the Engine of Application State) links\n    \n- **Bearer Token** authentication via Laravel Sanctum\n    \n- **Pagination** using JSON:API format (`page[number]` and `page[size]`)\n    \n- **Consistent error handling** with detailed validation messages\n    \n\n## 🔐 Authentication\n\nAll protected endpoints require authentication. Use the **Sign In** endpoint to obtain a Bearer token, which is automatically saved to collection variables and used in subsequent requests.\n\n## 📚 Module Overview\n\n1. **Authentication**: User registration, login, logout, and profile management\n    \n2. **Tickers**: Stock symbol management, quotes, historical data, and analysis generation\n    \n3. **Watchlists**: Portfolio organization and ticker tracking\n    \n4. **Insights**: AI-generated market analysis and recommendations\n    \n5. **Alerts**: Price and condition-based notifications\n    \n6. **News**: Financial news aggregation with sentiment analysis\n    \n7. **Copilot**: AI trading assistant with chat and command capabilities\n    \n8. **System**: Background job monitoring and system status\n    \n\n## 🛠️ Usage\n\n1. Start by signing up or signing in to get your authentication token\n    \n2. The token is automatically saved to collection variables\n    \n3. Explore endpoints organized by functional modules\n    \n4. Use the pre-configured requests or customize them for your needs\n    \n5. All IDs from created resources are automatically saved for easy reference\n    \n\n## 📖 Documentation\n\nFor detailed API documentation, visit: `https://workupcloud-trading-app.test/api/documentation`\n\n## 🔗 Base URL\n\n`https://workupcloud-trading-app.test/api/v1`\n\n---\n\n**Version**: 1.0  \n**Last Updated**: 2024",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48537082",
+		"_collection_link": "https://workupcloud-projects.postman.co/workspace/Trading-APP~530a23d8-c105-4f6f-b137-b475918aba6a/collection/48537082-bbc39a35-9180-422a-b3fa-255bab03cd35?action=share&source=collection_link&creator=48537082"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Sign Up",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test(\"Response has data object\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.have.property('id');",
+									"    pm.expect(jsonData.data).to.have.property('email');",
+									"});",
+									"",
+									"pm.test(\"Response has _links\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('_links');",
+									"});",
+									"",
+									"pm.test(\"Password is not in response\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data).to.not.have.property('password');",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"{{$randomEmail}}\",\n    \"password\": \"Password#ww233\",\n    \"password_confirmation\": \"Password#ww233\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/sign-up",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"sign-up"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Sign In",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has data object\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.have.property('id');",
+									"    pm.expect(jsonData.data).to.have.property('email');",
+									"});",
+									"",
+									"pm.test(\"Response has token\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data).to.have.property('token');",
+									"    pm.expect(jsonData.data.token).to.have.property('value');",
+									"    pm.expect(jsonData.data.token).to.have.property('type', 'Bearer');",
+									"});",
+									"",
+									"pm.test(\"Response has _links\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('_links');",
+									"});",
+									"",
+									"// Save token to collection variables for subsequent requests",
+									"var jsonData = pm.response.json();",
+									"if (jsonData.data && jsonData.data.token.value) {",
+									"    pm.environment.set(\"token\", jsonData.data.token.value);",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"test@example.com\",\n    \"password\": \"password\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/sign-in",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"sign-in"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Me",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has data object\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.have.property('id');",
+									"    pm.expect(jsonData.data).to.have.property('email');",
+									"});",
+									"",
+									"pm.test(\"Response has _links\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('_links');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Sign Out",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 or 204\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});",
+									"",
+									"// Clear token from collection variables after sign out",
+									"pm.collectionVariables.unset(\"token\");"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/sign-out",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"sign-out"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for user authentication and session management. This module handles user registration, login, logout, and retrieving current authenticated user information. All authentication endpoints use Laravel Sanctum for token-based authentication. After successful sign-in, the access token is automatically saved to the collection variable 'token' for use in subsequent authenticated requests.\n\n**PROCESS FLOW & ARCHITECTURE:**\n\n1. **Sign Up Flow:**\n   - Validates user input (name, email, password, password_confirmation)\n   - Creates new user record in database\n   - Hashes password using bcrypt\n   - Returns user data with HATEOAS links\n   - No token generated on sign-up (user must sign in)\n\n2. **Sign In Flow:**\n   - Validates credentials against database\n   - Uses Laravel's Auth::attempt() for credential verification\n   - On success: Creates Sanctum token via createToken()\n   - Token name format: 'API Token for {email}'\n   - Returns plainTextToken in response (only shown once)\n   - Token stored in personal_access_tokens table\n   - Postman test script automatically extracts and saves token to collection variables\n   - Token used in Authorization header: 'Bearer {token}'\n\n3. **Token Management:**\n   - Sanctum uses stateful API authentication\n   - Middleware: EnsureFrontendRequestsAreStateful\n   - Tokens have no expiration by default (configurable)\n   - Each token is scoped to the user who created it\n   - Tokens can be revoked via sign-out endpoint\n   - Token stored in Postman collection variables (not environment)\n\n4. **Get Me Flow:**\n   - Validates token via auth:sanctum middleware\n   - Retrieves authenticated user from request\n   - Returns current user profile with related data\n   - Includes HATEOAS links for navigation\n\n5. **Sign Out Flow:**\n   - Revokes current token via deleteCurrentAccessToken()\n   - Token removed from personal_access_tokens table\n   - Token cleared from collection variables\n   - User must sign in again to get new token\n\n**SECURITY CONSIDERATIONS:**\n- Passwords are never returned in responses\n- Tokens are only shown once during creation\n- CSRF protection via middleware\n- Rate limiting can be configured\n- Token prefix support for secret scanning"
+		},
+		{
+			"name": "Tickers",
+			"item": [
+				{
+					"name": "List Tickers",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has data array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.be.an('array');",
+									"});",
+									"",
+									"pm.test(\"Response has pagination meta\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('meta');",
+									"    pm.expect(jsonData.meta).to.have.property('current_page');",
+									"    pm.expect(jsonData.meta).to.have.property('per_page');",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 2000ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(2000);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/tickers?page[number]=1&page[size]=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tickers"
+							],
+							"query": [
+								{
+									"key": "page[number]",
+									"value": "1",
+									"description": "Page number (JSON:API format)"
+								},
+								{
+									"key": "page[size]",
+									"value": "1",
+									"description": "Items per page (JSON:API format, max 100)"
+								},
+								{
+									"key": "filter[symbol]",
+									"value": "",
+									"description": "Filter by ticker symbol (e.g., AAPL, MSFT)",
+									"disabled": true
+								},
+								{
+									"key": "filter[name]",
+									"value": "",
+									"description": "Filter by company name (partial match)",
+									"disabled": true
+								},
+								{
+									"key": "filter[exchange]",
+									"value": "",
+									"description": "Filter by stock exchange (e.g., NASDAQ, NYSE)",
+									"disabled": true
+								},
+								{
+									"key": "sort",
+									"value": "-created_at",
+									"description": "Sort field. Prefix with '-' for descending. Options: symbol, name, current_price, change_percent, volume, day_low, day_high, last_updated, created_at",
+									"disabled": true
+								}
+							]
+						},
+						"description": "List all tickers with pagination and filtering support.\n\n**FILTERS:**\n- `filter[symbol]`: Filter by ticker symbol (e.g., AAPL, MSFT)\n- `filter[name]`: Filter by company name (partial match, case-insensitive)\n- `filter[exchange]`: Filter by stock exchange (e.g., NASDAQ, NYSE)\n\n**SORTING:**\n- Use `sort` parameter with field name. Prefix with `-` for descending order.\n- Available fields: `symbol`, `name`, `current_price`, `change_percent`, `volume`, `day_low`, `day_high`, `last_updated`, `created_at`\n- Examples: `sort=symbol`, `sort=-current_price`, `sort=name`\n\n**PAGINATION:**\n- Use JSON:API format: `page[number]` and `page[size]`\n- Default: page 1, 15 items per page\n- Maximum: 100 items per page"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Ticker Details",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has data object\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.have.property('symbol');",
+									"});",
+									"",
+									"pm.test(\"Ticker symbol matches\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data.symbol).to.equal('AAPL');",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/tickers/AAPL",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tickers",
+								"AAPL"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Ticker Quote",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has quote data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 3000ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/tickers/AAPL/quote",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tickers",
+								"AAPL",
+								"quote"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Ticker History",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/tickers/TSLA/history",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tickers",
+								"TSLA",
+								"history"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create/Track Ticker",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test(\"Response has data object\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.have.property('id');",
+									"    pm.expect(jsonData.data).to.have.property('symbol');",
+									"});",
+									"",
+									"// Save ticker ID to collection variables for later use",
+									"var jsonData = pm.response.json();",
+									"if (jsonData.data && jsonData.data.id) {",
+									"    pm.collectionVariables.set(\"ticker_id\", jsonData.data.id);",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"symbol\": \"AAPL\",\n    \"name\": \"AAPL Corporation\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/tickers",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tickers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Ticker",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Updated Ticker Name\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/tickers/AAPL",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tickers",
+								"AAPL"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Ticker",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/tickers/AAPL",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tickers",
+								"AAPL"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Ticker insight by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/tickers/AAPL/insights/{{insight_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tickers",
+								"AAPL",
+								"insights",
+								"{{insight_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Ticker Insights",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/tickers/AAPL/insights?page[number]=1&page[size]=15",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tickers",
+								"AAPL",
+								"insights"
+							],
+							"query": [
+								{
+									"key": "page[number]",
+									"value": "1"
+								},
+								{
+									"key": "page[size]",
+									"value": "15"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Ticker Insight",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"time_range\": \"1h\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/tickers/AAPL/insights",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"tickers",
+								"AAPL",
+								"insights"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing stock tickers and market data. This module provides comprehensive ticker management including listing, creating, updating, and deleting tickers. It also includes endpoints for retrieving real-time quotes, historical price data, and generating AI-powered analysis and insights for specific tickers. Supports pagination using JSON:API format (page[number] and page[size] parameters). All endpoints require authentication except for public market data endpoints.\n\n**PROCESS FLOW & ARCHITECTURE:**\n\n1. **Ticker CRUD Operations:**\n   - List: Uses Laravel pagination with CustomQueryBuilder\n   - Supports JSON:API format (page[number], page[size]) and Laravel format (page, per_page)\n   - Default per_page: 15 items\n   - Create: Validates symbol format, checks uniqueness\n   - Update: Partial updates via PATCH/PUT\n   - Delete: Soft deletes (can be restored)\n\n2. **Quote Retrieval Flow:**\n   - Fetches real-time price data from external APIs\n   - Integrates with Alpha Vantage, Finnhub, or Schwab APIs\n   - Caches quote data to reduce API calls\n   - Returns: current_price, change_percent, volume, day_high, day_low\n   - Updates ticker record with latest quote data\n\n3. **History Retrieval Flow:**\n   - Fetches historical price data (OHLCV)\n   - Supports multiple timeframes (1d, 1w, 1m, 1y)\n   - Data aggregated from external market data providers\n   - Returns time-series data for charting\n   - Historical data cached for performance\n\n4. **Analysis/Insights Generation Flow:**\n   - Triggered via POST to /tickers/{ticker}/analysis\n   - Process: Validates ticker exists → Fetches market data → Retrieves news → Calls AI service\n   - AI Service (Perplexity/OpenAI):\n     * Builds structured prompt with ticker data, news, and time range\n     * Generates executive summary, market analysis, news items, recommendations\n     * Returns structured JSON with sentiment, key drivers, risks, opportunities\n   - Stores analysis in tickers_financial_analyses table\n   - Status tracking: pending → processing → completed/failed\n   - Analysis includes: executive_summary, market_analysis, news_items, insights_recommendations\n   - Supports multiple AI models (sonar-pro, gpt-4o, etc.)\n\n5. **Data Flow:**\n   - External APIs → Data Aggregation Layer → Database → API Response\n   - Background jobs handle data synchronization\n   - Real-time updates via WebSocket/SSE for quotes\n   - Analysis generation is async (can be queued)\n\n**INTEGRATIONS:**\n- Alpha Vantage API: Market data and quotes\n- Finnhub API: Real-time quotes and company data\n- Schwab API: Professional market data (if configured)\n- Perplexity AI: Financial analysis generation\n- OpenAI: Alternative AI model for insights\n\n**PERFORMANCE OPTIMIZATIONS:**\n- Database indexing on symbol, created_at\n- Query result caching\n- Pagination for large datasets\n- Lazy loading of relationships\n- Background job processing for heavy operations"
+		},
+		{
+			"name": "Watchlists",
+			"item": [
+				{
+					"name": "List Watchlists",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has data array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.be.an('array');",
+									"});",
+									"",
+									"pm.test(\"Response has pagination meta\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('meta');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/watchlists?page[number]=1&page[size]=15",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"watchlists"
+							],
+							"query": [
+								{
+									"key": "page[number]",
+									"value": "1",
+									"description": "Page number (JSON:API format)"
+								},
+								{
+									"key": "page[size]",
+									"value": "15",
+									"description": "Items per page (JSON:API format, max 100)"
+								},
+								{
+									"key": "filter[name]",
+									"value": "",
+									"description": "Filter by watchlist name (partial match)",
+									"disabled": true
+								},
+								{
+									"key": "filter[description]",
+									"value": "",
+									"description": "Filter by watchlist description (partial match)",
+									"disabled": true
+								},
+								{
+									"key": "sort",
+									"value": "-created_at",
+									"description": "Sort field. Prefix with '-' for descending. Options: name, created_at, updated_at, tickers_count",
+									"disabled": true
+								},
+								{
+									"key": "include",
+									"value": "",
+									"description": "Include relationships. Options: tickers, user, tickers.news (comma-separated)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "List all watchlists for the authenticated user with pagination and filtering support.\n\n**FILTERS:**\n- `filter[name]`: Filter by watchlist name (partial match, case-insensitive)\n- `filter[description]`: Filter by watchlist description (partial match)\n- `filter[id]`: Filter by exact watchlist ID\n\n**SORTING:**\n- Use `sort` parameter with field name. Prefix with `-` for descending order.\n- Available fields: `name`, `created_at`, `updated_at`, `tickers_count`\n- Examples: `sort=name`, `sort=-created_at`, `sort=tickers_count`\n\n**INCLUDES:**\n- Use `include` parameter to load relationships (comma-separated)\n- Available: `tickers`, `user`, `tickers.news`\n- Example: `include=tickers,user`\n\n**PAGINATION:**\n- Use JSON:API format: `page[number]` and `page[size]`\n- Default: page 1, 15 items per page"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Watchlist",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test(\"Response has data object\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.have.property('id');",
+									"    pm.expect(jsonData.data).to.have.property('name');",
+									"});",
+									"",
+									"// Save watchlist ID to collection variables for later use",
+									"var jsonData = pm.response.json();",
+									"if (jsonData.data && jsonData.data.id) {",
+									"    pm.collectionVariables.set(\"watchlist_id\", jsonData.data.id);",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"{{$randomProductName}}\",\n    \"description\": \"Focus on AI and Semiconductors\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/watchlists",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"watchlists"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Watchlist",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has data object\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.have.property('id');",
+									"    pm.expect(jsonData.data).to.have.property('name');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/watchlists/{{watchlist_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"watchlists",
+								"{{watchlist_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Watchlist",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Updated Portfolio Name\",\n    \"description\": \"Updated description\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/watchlists/{{watchlist_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"watchlists",
+								"{{watchlist_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Watchlist",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/watchlists/{{watchlist_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"watchlists",
+								"{{watchlist_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Watchlist Tickers",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/watchlists/{{watchlist_id}}/tickers?page[number]=1&page[size]=15",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"watchlists",
+								"{{watchlist_id}}",
+								"tickers"
+							],
+							"query": [
+								{
+									"key": "page[number]",
+									"value": "1"
+								},
+								{
+									"key": "page[size]",
+									"value": "15"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Ticker to Watchlist",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"ticker\": \"TSLA\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/watchlists/{{watchlist_id}}/tickers",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"watchlists",
+								"{{watchlist_id}}",
+								"tickers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Watchlist Ticker",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/watchlists/{{watchlist_id}}/tickers/TSLA",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"watchlists",
+								"{{watchlist_id}}",
+								"tickers",
+								"TSLA"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove Ticker from Watchlist",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/watchlists/{{watchlist_id}}/tickers/TSLA",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"watchlists",
+								"{{watchlist_id}}",
+								"tickers",
+								"TSLA"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing user watchlists and tracking multiple tickers. Watchlists allow users to organize and monitor groups of stocks they're interested in. This module supports creating, updating, and deleting watchlists, as well as adding and removing tickers from watchlists. Each watchlist can contain multiple tickers and provides aggregated data for quick portfolio overview. Supports pagination and filtering. All operations are user-specific and require authentication.\n\n**PROCESS FLOW & ARCHITECTURE:**\n\n1. **Watchlist CRUD Flow:**\n   - Create: Validates name uniqueness per user, sets is_default if first watchlist\n   - List: Returns user's watchlists with ticker count and metadata\n   - Update: Allows name/description changes, can set is_default flag\n   - Delete: Soft delete, reassigns default if deleted watchlist was default\n   - User isolation: All queries scoped to authenticated user\n\n2. **Ticker Management Flow:**\n   - Add Ticker: Validates ticker exists → Creates pivot record → Updates watchlist metadata\n   - Remove Ticker: Deletes pivot record → Updates watchlist metadata\n   - List Tickers: Joins tickers table → Includes quote data → Returns enriched ticker objects\n   - Prevents duplicates: Unique constraint on (watchlist_id, ticker_id)\n\n3. **Data Aggregation Process:**\n   - When listing watchlist tickers:\n     * Fetches ticker data from watchlist_tickers pivot table\n     * Joins with tickers table for symbol, name, exchange\n     * Fetches latest quotes for each ticker\n     * Calculates aggregated metrics: total_value, avg_change_percent\n     * Includes sparkline data for price trends\n   - Real-time updates: Quote data refreshed on each request\n   - Caching: Watchlist structure cached, quotes refreshed\n\n4. **Default Watchlist Logic:**\n   - First watchlist created automatically becomes default\n   - Only one default watchlist per user\n   - Setting new default unsets previous default\n   - Default watchlist used for quick access in UI\n\n5. **Relationship Management:**\n   - Many-to-Many: Users ↔ Watchlists ↔ Tickers\n   - Pivot table: watchlist_tickers (watchlist_id, ticker_id, created_at)\n   - Eager loading: Prevents N+1 queries\n   - Cascade deletes: Deleting watchlist removes pivot records\n\n**DATA STRUCTURE:**\n- Watchlist: id, user_id, name, description, is_default, created_at, updated_at\n- WatchlistTicker: watchlist_id, ticker_id (pivot)\n- Response includes: ticker details, current price, change %, volume, sparkline data\n\n**PERFORMANCE CONSIDERATIONS:**\n- Indexed on user_id for fast user queries\n- Eager loading prevents N+1 queries\n- Pagination for watchlists with many tickers\n- Quote data fetched in batch for efficiency"
+		},
+		{
+			"name": "Insights",
+			"item": [
+				{
+					"name": "List all Insights",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has data array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.be.an('array');",
+									"});",
+									"",
+									"pm.test(\"Response has pagination meta\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('meta');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/insights?page[number]=1&page[size]=15",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"insights"
+							],
+							"query": [
+								{
+									"key": "page[number]",
+									"value": "1",
+									"description": "Page number (JSON:API format)"
+								},
+								{
+									"key": "page[size]",
+									"value": "15",
+									"description": "Items per page (JSON:API format, max 100)"
+								},
+								{
+									"key": "filter[symbol]",
+									"value": "",
+									"description": "Filter by ticker symbol (e.g., AAPL, MSFT)",
+									"disabled": true
+								},
+								{
+									"key": "filter[status]",
+									"value": "",
+									"description": "Filter by status (pending, processing, completed, failed)",
+									"disabled": true
+								},
+								{
+									"key": "filter[time_range]",
+									"value": "",
+									"description": "Filter by time range (1h, 4h, 24h, 7d, 30d)",
+									"disabled": true
+								},
+								{
+									"key": "filter[model_used]",
+									"value": "",
+									"description": "Filter by AI model used (e.g., sonar-pro, gpt-4o)",
+									"disabled": true
+								},
+								{
+									"key": "filter[sentiment]",
+									"value": "",
+									"description": "Filter by sentiment analysis result",
+									"disabled": true
+								},
+								{
+									"key": "filter[market_sentiment]",
+									"value": "",
+									"description": "Filter by market sentiment",
+									"disabled": true
+								},
+								{
+									"key": "sort",
+									"value": "-created_at",
+									"description": "Sort field. Prefix with '-' for descending. Options: symbol, created_at, updated_at, status, time_range",
+									"disabled": true
+								},
+								{
+									"key": "ticker",
+									"value": "",
+									"description": "Alternative filter: Filter by ticker symbol (query param)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "List all insights (AI-generated market analyses) with pagination and filtering support.\n\n**FILTERS:**\n- `filter[symbol]`: Filter by ticker symbol (e.g., AAPL, MSFT)\n- `filter[status]`: Filter by status - `pending`, `processing`, `completed`, `failed`\n- `filter[time_range]`: Filter by time range - `1h`, `4h`, `24h`, `7d`, `30d`\n- `filter[model_used]`: Filter by AI model used (e.g., `sonar-pro`, `gpt-4o`)\n- `filter[query_topic]`: Filter by query topic\n- `filter[sentiment]`: Filter by sentiment analysis result\n- `filter[market_sentiment]`: Filter by market sentiment\n- `ticker`: Alternative query parameter to filter by ticker symbol\n\n**SORTING:**\n- Use `sort` parameter with field name. Prefix with `-` for descending order.\n- Available fields: `symbol`, `created_at`, `updated_at`, `status`, `time_range`\n- Default: `-created_at` (newest first)\n- Examples: `sort=symbol`, `sort=-created_at`, `sort=time_range`\n\n**PAGINATION:**\n- Use JSON:API format: `page[number]` and `page[size]`\n- Default: page 1, 15 items per page\n- Maximum: 100 items per page\n\n**NOTE:** Only completed insights are returned by default."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Insight",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has data object\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.have.property('id');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/insights/{{insight_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"insights",
+								"{{insight_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Insight",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 or 201\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+									"});",
+									"",
+									"pm.test(\"Response has data object\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.have.property('id');",
+									"});",
+									"",
+									"// Save insight ID to collection variables for later use",
+									"var jsonData = pm.response.json();",
+									"if (jsonData.data && jsonData.data.id) {",
+									"    pm.collectionVariables.set(\"insight_id\", jsonData.data.id);",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"ticker\": \"AAPL\",\n    \"time_range\": \"1h\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/insights",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"insights"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Ticker Summary",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"time_range\": \"1d\",\n    \"focus\": \"technical\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/insights/AAPL/summary",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"insights",
+								"AAPL",
+								"summary"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for generating and managing AI-powered market insights and analysis. This module provides comprehensive financial analysis including technical analysis, market sentiment, key drivers, risks, opportunities, and recommendations. Insights can be generated for specific tickers with configurable time ranges (1h, 4h, 24h, 7d, 30d) and AI models. The module also supports generating executive summaries and ticker-specific summaries with optional news integration. All insights are stored and can be retrieved, shared, or regenerated as needed.\n\n**PROCESS FLOW & ARCHITECTURE:**\n\n1. **Insight Generation Flow (Full Analysis):**\n   - Endpoint: POST /insights or POST /tickers/{ticker}/insights\n   - Step 1: Validates ticker exists and is trackable\n   - Step 2: Fetches market data (price, volume, trends) for time range\n   - Step 3: Retrieves relevant news articles (if include_news=true)\n   - Step 4: Builds structured prompt with:\n     * Ticker symbol and company info\n     * Price data and technical indicators\n     * Recent news with sentiment scores\n     * Market context and sector data\n   - Step 5: Calls AI service (Perplexity/OpenAI) with structured output schema\n   - Step 6: AI returns structured JSON:\n     * executive_summary: {overview, sentiment, key_drivers}\n     * market_analysis: {sentiment, key_drivers, risks, opportunities}\n     * news_items: [{headline, impact_level, summary, source, credibility}]\n     * insights_recommendations: {key_takeaways, stocks_to_watch, market_reactions}\n   - Step 7: Stores in tickers_financial_analyses table\n   - Step 8: Returns AnalysisResource with enriched data\n\n2. **Summary Generation Flow:**\n   - Endpoint: POST /insights/{ticker}/summary\n   - Faster, lighter version of full analysis\n   - Process: Fetches ticker data → Gets recent news → Calls AI with concise prompt\n   - Returns: Short summary (max_length configurable, default 200 chars)\n   - Uses temperature=0.3 for consistent, factual output\n   - No storage (stateless), regenerated on each request\n\n3. **Data Retrieval Flow:**\n   - List: Paginated list of all insights, filterable by ticker\n   - Show: Returns single insight with full details\n   - Includes: Analysis data, citations, search results metadata\n   - Enriched with: sentiment labels, key drivers array, risks/opportunities arrays\n\n4. **AI Integration Details:**\n   - Primary: Perplexity AI (sonar-pro model) - web-connected, cites sources\n   - Alternative: OpenAI (gpt-4o) - for general analysis\n   - Prompt Engineering:\n     * System prompt: Defines role as financial analyst\n     * User prompt: Structured with ticker data, news, time context\n     * Response format: JSON schema enforced\n   - Error Handling: Falls back to basic summary if AI fails\n\n5. **Status Management:**\n   - pending: Initial state when job queued\n   - processing: AI service called, waiting for response\n   - completed: Analysis stored successfully\n   - failed: Error occurred, can retry\n\n6. **Caching & Performance:**\n   - Recent analyses cached (within time_range)\n   - Can retrieve existing analysis instead of regenerating\n   - Background jobs for heavy processing\n   - Rate limiting on AI API calls\n\n**DATA STRUCTURE:**\n- Table: tickers_financial_analyses\n- Fields: symbol, query_topic, time_range, model_used, status\n- JSON Fields: executive_summary, market_analysis, news_items, insights_recommendations\n- Metadata: citations, search_results, raw_response (for debugging)\n\n**USE CASES:**\n- Deep dive analysis before trading decisions\n- Quick summaries for portfolio review\n- Market sentiment tracking\n- Risk assessment\n- Opportunity identification"
+		},
+		{
+			"name": "Alerts",
+			"item": [
+				{
+					"name": "List Alerts",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has data array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.be.an('array');",
+									"});",
+									"",
+									"pm.test(\"Response has pagination meta\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('meta');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/alerts?page[number]=1&page[size]=15",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"alerts"
+							],
+							"query": [
+								{
+									"key": "page[number]",
+									"value": "1",
+									"description": "Page number (JSON:API format)"
+								},
+								{
+									"key": "page[size]",
+									"value": "15",
+									"description": "Items per page (JSON:API format, max 100)"
+								},
+								{
+									"key": "filter[status]",
+									"value": "",
+									"description": "Filter by status (ACTIVE, INACTIVE, TRIGGERED)",
+									"disabled": true
+								},
+								{
+									"key": "filter[notification_type]",
+									"value": "",
+									"description": "Filter by notification type (EMAIL, PUSH, SMS)",
+									"disabled": true
+								},
+								{
+									"key": "filter[ticker_id]",
+									"value": "",
+									"description": "Filter by ticker ID (UUID)",
+									"disabled": true
+								},
+								{
+									"key": "filter[watchlist_id]",
+									"value": "",
+									"description": "Filter by watchlist ID (UUID)",
+									"disabled": true
+								},
+								{
+									"key": "sort",
+									"value": "-created_at",
+									"description": "Sort field. Prefix with '-' for descending. Options: status, notification_type, created_at, updated_at, last_triggered",
+									"disabled": true
+								},
+								{
+									"key": "include",
+									"value": "",
+									"description": "Include relationships. Options: ticker, watchlist, user (comma-separated)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "List all alerts for the authenticated user with pagination and filtering support.\n\n**FILTERS:**\n- `filter[status]`: Filter by alert status\n  - `ACTIVE`: Alert is active and monitoring\n  - `INACTIVE`: Alert is disabled\n  - `TRIGGERED`: Alert condition has been met\n\n- `filter[notification_type]`: Filter by notification type\n  - `EMAIL`: Email notifications\n  - `PUSH`: Push notifications\n  - `SMS`: SMS notifications\n\n- `filter[ticker_id]`: Filter by ticker ID (UUID)\n- `filter[watchlist_id]`: Filter by watchlist ID (UUID)\n\n**SORTING:**\n- Use `sort` parameter with field name. Prefix with `-` for descending order.\n- Available fields: `status`, `notification_type`, `created_at`, `updated_at`, `last_triggered`\n- Default: `-created_at` (newest first)\n- Examples: `sort=status`, `sort=-last_triggered`, `sort=created_at`\n\n**INCLUDES:**\n- Use `include` parameter to load relationships (comma-separated)\n- Available: `ticker`, `watchlist`, `user`\n- Example: `include=ticker,watchlist`\n\n**PAGINATION:**\n- Use JSON:API format: `page[number]` and `page[size]`\n- Default: page 1, 15 items per page\n- Maximum: 100 items per page"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Alert",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test(\"Response has data object\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.have.property('id');",
+									"});",
+									"",
+									"// Save alert ID to collection variables for later use",
+									"var jsonData = pm.response.json();",
+									"if (jsonData.data && jsonData.data.id) {",
+									"    pm.collectionVariables.set(\"alert_id\", jsonData.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"ticker_id\": \"AAPL\",\n    \"condition\": \"price > 200\",\n    \"notification_type\": \"EMAIL\",\n    \"status\": \"ACTIVE\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/alerts",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"alerts"
+							]
+						},
+						"description": "Create a new price alert for a ticker.\n\n**REQUIRED FIELDS:**\n- ticker_id (string): Ticker identifier - accepts either:\n  - Ticker symbol (e.g., 'AAPL', 'MSFT', 'NVDA') - recommended for easier use\n  - Ticker UUID (e.g., '019a5e11-412d-710a-a4c0-522630ac53e3')\n  - The symbol will be automatically converted to UUID if provided\n  - Must exist in the tickers table\n- condition (string, max 255): Alert condition in format 'price [operator] [number]'\n  - Supported operators: >, <, >=, <=, ==, !=\n  - Valid examples: 'price > 200', 'price < 100', 'price >= 150'\n  - Invalid examples: 'price > price', '200 > 150', 'price >'\n  - The word 'price' will be replaced with the current ticker price when evaluating\n- notification_type (string, enum): Type of notification when alert triggers\n  - EMAIL: Email notification sent to user's registered email\n  - PUSH: Push notification (requires mobile app)\n  - SMS: SMS notification (requires phone number)\n\n**OPTIONAL FIELDS:**\n- watchlist_id (string, UUID, nullable): UUID of watchlist to associate alert with. Must exist in the watchlists table if provided.\n- status (string, enum, default: ACTIVE): Alert status\n  - ACTIVE: Alert is active and monitoring price changes\n  - INACTIVE: Alert is disabled and will not trigger\n  - TRIGGERED: Alert condition has been met (set automatically)\n\n**EXAMPLES:**\n\nUsing ticker symbol (recommended):\n{\n  \"ticker_id\": \"AAPL\",\n  \"condition\": \"price > 200\",\n  \"notification_type\": \"EMAIL\"\n}\n\nUsing ticker UUID:\n{\n  \"ticker_id\": \"019a5e11-412d-710a-a4c0-522630ac53e3\",\n  \"condition\": \"price > 200\",\n  \"notification_type\": \"EMAIL\"\n}\n\n**RESPONSE:** Returns the created alert object with configuration, status, ticker information, and HATEOAS links."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Alert",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has data object\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.have.property('id');",
+									"    pm.expect(jsonData.data).to.have.property('object', 'alert');",
+									"});",
+									"",
+									"pm.test(\"Response has configuration\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data).to.have.property('configuration');",
+									"    pm.expect(jsonData.data.configuration).to.have.property('condition');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/alerts/{{alert_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"alerts",
+								"{{alert_id}}"
+							],
+							"query": [
+								{
+									"key": "include",
+									"value": "ticker,watchlist",
+									"description": "Include relationships (ticker, watchlist, user)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get a specific alert by ID.\n\n**INCLUDES:**\n- Use `include` parameter to load relationships (comma-separated)\n- Available: `ticker`, `watchlist`, `user`\n- Example: `include=ticker,watchlist`\n\n**NOTE:** Only alerts owned by the authenticated user can be accessed."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Alert",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has data object\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.have.property('id');",
+									"});",
+									"",
+									"pm.test(\"Response has message\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('message');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"condition\": \"price > 250\",\n    \"notification_type\": \"PUSH\",\n    \"status\": \"ACTIVE\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/alerts/{{alert_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"alerts",
+								"{{alert_id}}"
+							]
+						},
+						"description": "Update an existing alert. Only fields provided will be updated (partial update).\n\n**UPDATEABLE FIELDS (all optional):**\n- ticker_id (string, UUID): Change the ticker being monitored. Must exist in the tickers table.\n- watchlist_id (string, UUID, nullable): Change associated watchlist. Set to null to remove watchlist association. Must exist in the watchlists table if provided.\n- condition (string, max 255): Update alert condition. Format: 'price [operator] [number]'. Supported operators: >, <, >=, <=, ==, !=. Valid examples: 'price > 250', 'price < 100', 'price >= 200'. Must follow same validation rules as create endpoint.\n- notification_type (string, enum): Change notification type. Options: EMAIL, PUSH, SMS.\n- status (string, enum): Update alert status. Options: ACTIVE, INACTIVE, TRIGGERED.\n\n**RESPONSE:** Returns the updated alert object with configuration, status, and HATEOAS links, plus a success message.\n\n**NOTE:** Only alerts owned by the authenticated user can be updated."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Alert",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204\", function () {",
+									"    pm.response.to.have.status(204);",
+									"});",
+									"",
+									"pm.test(\"Response body is empty\", function () {",
+									"    pm.expect(pm.response.text()).to.be.empty;",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/alerts/{{alert_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"alerts",
+								"{{alert_id}}"
+							]
+						},
+						"description": "Delete an alert permanently.\n\n**RESPONSE:**\n- Status: `204 No Content`\n- Empty response body\n\n**NOTE:** Only alerts owned by the authenticated user can be deleted."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing price and market alerts. This module allows users to create, update, and delete alerts for specific tickers based on various conditions such as price thresholds, percentage changes, or volume thresholds. Alerts can be configured to notify users when certain market conditions are met. Supports multiple alert types and conditions. All alerts are user-specific and require authentication. Users can manage their active alerts, view alert history, and configure notification preferences.\n\n**PROCESS FLOW & ARCHITECTURE:**\n\n1. **Alert Creation Flow:**\n   - Validates: ticker exists, condition type valid, threshold numeric\n   - Creates alert record with: user_id, ticker_id, condition, threshold, status\n   - Status: 'active' by default\n   - Stores notification preferences (email, push, in-app)\n   - Alert registered with monitoring system\n\n2. **Alert Monitoring Process (Background):**\n   - Scheduled job runs periodically (every 1-5 minutes)\n   - Fetches all active alerts\n   - For each alert:\n     * Retrieves current ticker data (price, volume, etc.)\n     * Evaluates condition against threshold\n     * Example conditions:\n       - price_above: current_price > threshold\n       - price_below: current_price < threshold\n       - price_change_percent_above: |change_percent| > threshold\n       - volume_above: volume > threshold\n   - If condition met: Triggers notification → Updates alert status\n\n3. **Notification Triggering:**\n   - When alert condition met:\n     * Creates notification record\n     * Queues email notification (if enabled)\n     * Sends push notification (if enabled)\n     * Updates alert: status='triggered', triggered_at timestamp\n     * Optionally: Auto-disable or keep monitoring\n\n4. **Alert Management:**\n   - Update: Can modify condition, threshold, or notification settings\n   - Delete: Soft delete, removes from monitoring\n   - List: Returns user's alerts with current ticker data\n   - Filter: By status (active, triggered, disabled), by ticker\n\n5. **Data Flow:**\n   - User creates alert → Stored in database → Registered in monitoring queue\n   - Background job checks conditions → Evaluates → Triggers if met\n   - Notification system sends alerts → User receives notification\n   - Alert history tracked for audit\n\n**ALERT CONDITIONS:**\n- price_above: Alert when price exceeds threshold\n- price_below: Alert when price falls below threshold\n- price_change_percent_above: Alert on significant price movement\n- volume_above: Alert on unusual volume spikes\n- Custom conditions can be added\n\n**NOTIFICATION CHANNELS:**\n- Email: Sent to user's registered email\n- Push: Mobile/desktop push notifications\n- In-App: Notification center in application\n- Webhook: Custom webhook URL (optional)\n\n**PERFORMANCE:**\n- Indexed on user_id and status for fast queries\n- Batch processing of alerts\n- Rate limiting on notifications\n- Efficient ticker data fetching (cached quotes)"
+		},
+		{
+			"name": "News",
+			"item": [
+				{
+					"name": "List News",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has data array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.be.an('array');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/news?page[number]=1&page[size]=15",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"news"
+							],
+							"query": [
+								{
+									"key": "page[number]",
+									"value": "1"
+								},
+								{
+									"key": "page[size]",
+									"value": "15"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get News Item",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/news/{{news_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"news",
+								"{{news_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Manuna sync ticker news",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 202\", function () {",
+									"    pm.response.to.have.status(202);",
+									"});",
+									"",
+									"pm.test(\"Response has job_id\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.have.property('job_id');",
+									"    ",
+									"    // Save job_id to collection variables for SSE stream",
+									"    if (jsonData.data.job_id) {",
+									"        pm.collectionVariables.set(\"job_id\", jsonData.data.job_id);",
+									"    }",
+									"});",
+									"",
+									"pm.test(\"Response has symbol and days\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data).to.have.property('symbol');",
+									"    pm.expect(jsonData.data).to.have.property('days');",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"days\": 7,\n    \"symbol\": \"TSLA\",\n    \"include_general\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/news",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"news"
+							]
+						},
+						"description": "Start news synchronization for a specific ticker. This endpoint dispatches a background job to fetch and process news articles from Google News. Returns a job_id that can be used to track the synchronization progress via WebSocket or SSE stream.\n\n**REQUEST BODY:**\n- `days` (integer, optional): Number of days to look back for news (1-30, default: 7)\n- `include_general` (boolean, optional): Whether to include general market news (default: false)\n\n**RESPONSE:**\n- Status: 202 Accepted\n- Returns: `job_id` (UUID) for tracking progress\n- The job_id can be used with:\n  - WebSocket: `job-progress.{job_id}` channel\n  - SSE Stream: `GET /api/v1/system/job-progress/{job_id}/stream`\n\n**JOB PROGRESS:**\n- Status: `pending` → `processing` → `completed`/`failed`\n- Progress: 0-100%\n- Metadata includes: articles_processed, articles_created, articles_skipped, status_message"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for accessing financial news and market updates. This module provides access to curated financial news articles related to stocks, markets, and economic events. News items include sentiment analysis, source credibility, and relevance scoring. Supports filtering by ticker, date range, sentiment, and source. News articles are automatically aggregated from multiple sources and enriched with AI-powered sentiment analysis. Supports pagination for browsing through news feeds.\n\n**PROCESS FLOW & ARCHITECTURE:**\n\n1. **News Aggregation Process (Background):**\n   - Scheduled job: RunFinancialNewsTrackerJob (runs periodically)\n   - Step 1: Fetches news from external APIs (Finnhub, Alpha Vantage, etc.)\n   - Step 2: For each article:\n     * Checks if already exists (by URL)\n     * Extracts: headline, summary, source, published_at, url\n     * Links to relevant tickers (by symbol mention)\n   - Step 3: AI Sentiment Analysis:\n     * Calls OpenAI API with article text\n     * Returns sentiment score (-1 to +1)\n     * Classifies: positive (>0.1), negative (<-0.1), neutral (-0.1 to 0.1)\n   - Step 4: Stores in news table with sentiment_score\n   - Step 5: Updates ticker news relationships\n\n2. **News Retrieval Flow:**\n   - List: Paginated list of news articles\n   - Filters:\n     * By ticker: Shows news for specific stock\n     * By date range: Recent news (last 7 days default)\n     * By sentiment: Filter positive/negative/neutral\n     * By source: Filter by news provider\n   - Sorting: By published_at (newest first) or relevance\n   - Returns: headline, summary, source, url, sentiment_score, published_at\n\n3. **Sentiment Analysis Details:**\n   - Model: GPT-3.5-turbo (fast, cost-effective)\n   - Prompt: 'Analyze sentiment, return score -1 to 1'\n   - Score Interpretation:\n     * -1.0 to -0.3: Very Negative\n     * -0.3 to -0.1: Negative\n     * -0.1 to 0.1: Neutral\n     * 0.1 to 0.3: Positive\n     * 0.3 to 1.0: Very Positive\n   - Cached: Sentiment calculated once, stored in database\n\n4. **News-Ticker Relationship:**\n   - Many-to-Many: News ↔ Tickers\n   - Pivot: news_ticker (news_id, ticker_id)\n   - Linking: Symbol extraction from headline/summary\n   - Relevance: Articles mentioning ticker symbol linked\n\n5. **Data Sources:**\n   - Finnhub: Company news, market news\n   - Alpha Vantage: Financial news feed\n   - RSS Feeds: Financial news aggregators\n   - Manual: Admin-curated articles\n\n6. **Performance Optimizations:**\n   - Deduplication: URL-based uniqueness check\n   - Batch processing: Multiple articles processed together\n   - Caching: Recent news cached for fast retrieval\n   - Indexing: On ticker_id, published_at, sentiment_score\n   - Lazy loading: Full article content loaded on demand\n\n**DATA STRUCTURE:**\n- Table: news\n- Fields: id, ticker_id, title, summary, source, url, sentiment_score, published_at\n- Relationships: BelongsTo Ticker, Many-to-Many with Tickers\n- Enrichment: sentiment_score, impact_level, credibility_level\n\n**USE CASES:**\n- Market sentiment tracking\n- News-driven trading decisions\n- Portfolio monitoring\n- Risk assessment based on news\n- Event-driven alerts"
+		},
+		{
+			"name": "Copilot",
+			"item": [
+				{
+					"name": "Capabilities",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has capabilities\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/copilot/capabilities",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"copilot",
+								"capabilities"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Conversations",
+					"item": [
+						{
+							"name": "List Conversations",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"Response has data array\", function () {",
+											"    var jsonData = pm.response.json();",
+											"    pm.expect(jsonData).to.have.property('data');",
+											"    pm.expect(jsonData.data).to.be.an('array');",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/copilot/conversations?page[number]=1&page[size]=15",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"copilot",
+										"conversations"
+									],
+									"query": [
+										{
+											"key": "page[number]",
+											"value": "1"
+										},
+										{
+											"key": "page[size]",
+											"value": "15"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Chat with Copilot",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"Response has data object\", function () {",
+											"    var jsonData = pm.response.json();",
+											"    pm.expect(jsonData).to.have.property('data');",
+											"    pm.expect(jsonData.data).to.have.property('id');",
+											"    pm.expect(jsonData.data).to.have.property('content');",
+											"});",
+											"",
+											"pm.test(\"Message has role\", function () {",
+											"    var jsonData = pm.response.json();",
+											"    pm.expect(jsonData.data).to.have.property('role', 'assistant');",
+											"});",
+											"",
+											"// Save conversation ID to collection variables if present",
+											"var jsonData = pm.response.json();",
+											"if (jsonData.data && jsonData.data.conversation_id) {",
+											"    pm.collectionVariables.set(\"conversation_id\", jsonData.data.conversation_id);",
+											"}"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"message\": \"What is the technical outlook for AAPL?\",\n    \"ticker\": \"AAPL\",\n    \"model\": \"gpt-4o\",\n    \"stream\": false\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/copilot/messages",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"copilot",
+										"messages"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Chat with Copilot (Streaming)",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"message\": \"Explain the concept of RSI divergence\",\n    \"stream\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/copilot/messages",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"copilot",
+										"messages"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Conversation (with Messages)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"Response has conversation object\", function () {",
+											"    var jsonData = pm.response.json();",
+											"    pm.expect(jsonData).to.have.property('conversation');",
+											"    pm.expect(jsonData.conversation).to.have.property('id');",
+											"});",
+											"",
+											"pm.test(\"Response has messages array\", function () {",
+											"    var jsonData = pm.response.json();",
+											"    pm.expect(jsonData).to.have.property('messages');",
+											"    pm.expect(jsonData.messages).to.be.an('array');",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/copilot/conversations/{{conversation_id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"copilot",
+										"conversations",
+										"{{conversation_id}}"
+									]
+								},
+								"description": "Retrieves a single conversation by ID along with all its messages.\\n\\n**Response:**\\n- `conversation`: Object with conversation details (id, title, context_ticker, metadata, timestamps)\\n- `messages`: Array of all messages in the conversation (id, role, content, tokens_usage, model_used, timestamps)\\n\\n**Note:** This endpoint returns the full conversation history. For paginated messages in long conversations, use the messages endpoint."
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Conversation",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/copilot/conversations/{{conversation_id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"copilot",
+										"conversations",
+										"{{conversation_id}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Agents",
+					"item": [
+						{
+							"name": "List Agents",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/copilot/agents",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"copilot",
+										"agents"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Agent",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 201\", function () {",
+											"    pm.response.to.have.status(201);",
+											"});",
+											"",
+											"pm.test(\"Response has data object\", function () {",
+											"    var jsonData = pm.response.json();",
+											"    pm.expect(jsonData).to.have.property('data');",
+											"    pm.expect(jsonData.data).to.have.property('id');",
+											"});",
+											"",
+											"// Save agent ID to collection variables for later use",
+											"var jsonData = pm.response.json();",
+											"if (jsonData.data && jsonData.data.id) {",
+											"    pm.collectionVariables.set(\"agent_id\", jsonData.data.id);",
+											"}"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Scalper Bot\",\n    \"description\": \"High-frequency scalping bot for volatile stocks\",\n    \"type\": \"scalper\",\n    \"risk_level\": \"medium\",\n    \"initial_capital\": 10000,\n    \"tickers\": [\"AAPL\", \"MSFT\"],\n    \"strategy\": \"Buy when RSI < 30, sell when RSI > 70\",\n    \"is_dry_run\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/copilot/agents",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"copilot",
+										"agents"
+									]
+								},
+								"description": "Create a new AI-powered trading agent.\n\n**REQUIRED FIELDS:**\n- name: Agent name (string, max 255 characters)\n- type: Trading strategy type (string, enum)\n  - scalper: High-frequency scalping strategy\n  - swing: Swing trading strategy\n  - trend: Trend following strategy\n  - mean_reversion: Mean reversion strategy\n  - momentum: Momentum trading strategy\n  - arbitrage: Arbitrage strategy\n  - custom: Custom strategy\n- risk_level: Risk tolerance level (string, enum)\n  - low: Conservative risk tolerance\n  - medium: Moderate risk tolerance\n  - high: Aggressive risk tolerance\n- initial_capital: Initial capital for trading (number, minimum 100)\n\n**OPTIONAL FIELDS:**\n- description: Agent description (string, max 1000 characters)\n- tickers: Array of ticker symbols to trade (array of strings, max 10 characters each)\n  - Example: [AAPL, MSFT, GOOGL]\n- strategy: Custom strategy prompt (string, max 5000 characters)\n  - Example: Buy when RSI < 30, sell when RSI > 70\n- is_dry_run: Whether to run in simulation mode (boolean, default: false)\n- configuration: Additional configuration options (object)\n\n**EXAMPLES:**\n\nScalper Bot:\n{\n  name: Scalper Bot,\n  type: scalper,\n  risk_level: high,\n  initial_capital: 5000,\n  tickers: [AAPL, TSLA]\n}\n\nSwing Trader:\n{\n  name: Swing Trader,\n  type: swing,\n  risk_level: medium,\n  initial_capital: 10000,\n  strategy: Hold positions for 3-5 days\n}"
+							},
+							"response": []
+						},
+						{
+							"name": "Get Agent",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/copilot/agents/{{agent_id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"copilot",
+										"agents",
+										"{{agent_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Agent",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Updated Algo Bot\",\n    \"risk_level\": \"high\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/copilot/agents/{{agent_id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"copilot",
+										"agents",
+										"{{agent_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Toggle Agent",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"enabled\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/copilot/agents/{{agent_id}}/toggle",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"copilot",
+										"agents",
+										"{{agent_id}}",
+										"toggle"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Execute Agent",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/copilot/agents/{{agent_id}}/execute",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"copilot",
+										"agents",
+										"{{agent_id}}",
+										"execute"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Agent Logs",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/copilot/agents/{{agent_id}}/logs",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"copilot",
+										"agents",
+										"{{agent_id}}",
+										"logs"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Agent",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/copilot/agents/{{agent_id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"copilot",
+										"agents",
+										"{{agent_id}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Commands",
+					"item": [
+						{
+							"name": "Execute Command",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"command\": \"deep_analysis\",\n    \"ticker\": \"TSLA\",\n    \"parameters\": {\n        \"focus\": \"technical\"\n    }\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/copilot/commands",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"copilot",
+										"commands"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			],
+			"description": "Endpoints for the AI Copilot assistant and trading agents. This module provides an intelligent trading assistant that can answer questions, execute commands, and provide market analysis through natural language interactions. Features include: chat interface with streaming support, command execution for complex operations, conversation history management, and trading agent management. Trading agents can be created, configured, and toggled on/off to automate trading strategies. The Copilot uses advanced AI models to provide contextual market insights and trading recommendations. All interactions are stored in conversation history for reference.\n\n**PROCESS FLOW & ARCHITECTURE:**\n\n1. **Message Processing Flow:**\n   - Endpoint: POST /copilot/messages\n   - Step 1: Request Validation (message required, optional: ticker, model, stream, conversation_id)\n   - Step 2: Conversation Resolution:\n     * If conversation_id provided: Loads existing conversation\n     * If new: Creates conversation with context (ticker, mode)\n     * Conversation linked to user\n   - Step 3: Save User Message:\n     * Stores in copilot_messages table\n     * Role: 'user', includes content, model_used, ticker context\n   - Step 4: Intent Detection & Tool Calling:\n     * Analyzes message content for keywords\n     * Detects intents: 'analyze', 'insight', 'price', 'forecast', etc.\n     * Decides which tools to call:\n       - generate_insight: If analysis requested\n       - get_quote: If price query\n       - market_scan: If market overview requested\n   - Step 5: Tool Execution:\n     * generate_insight: Calls TickerInsightService → Generates analysis → Returns insight_id\n     * get_quote: Fetches ticker price → Formats response\n     * General chat: Uses AI model for conversational response\n   - Step 6: Save Assistant Message:\n     * Stores response with tool_calls metadata\n     * Includes: generated_insight_id (if applicable)\n     * Tracks: input_tokens, output_tokens (for cost tracking)\n   - Step 7: Response Format:\n     * If stream=true: Server-Sent Events (SSE) streaming\n     * If stream=false: Standard JSON response\n\n2. **Streaming Response Flow (SSE):**\n   - Content-Type: text/event-stream\n   - Chunks message content into small pieces (5 chars)\n   - Sends each chunk as SSE event: 'data: {content, finished: false}'\n   - Simulates typing effect with 50ms delays\n   - Final event: 'data: {finished: true, message: full_object}'\n   - Client receives chunks in real-time for better UX\n\n3. **Command Execution Flow:**\n   - Endpoint: POST /copilot/commands\n   - Validates command name and parameters\n   - Available Commands:\n     * deep_analysis: Full ticker analysis with AI\n     * market_scan: Scan multiple tickers\n     * portfolio_review: Analyze user's watchlists\n     * news_summary: Summarize news for ticker\n   - Executes command → Returns structured result\n   - Can trigger background jobs for heavy operations\n\n4. **Conversation Management:**\n   - List: Returns user's conversations with metadata\n   - Show: Returns full conversation with all messages\n   - Delete: Removes conversation and all messages\n   - Context Preservation: Each conversation maintains ticker context\n   - Message Threading: Messages linked in chronological order\n\n5. **Trading Agents Flow:**\n   - Create: Defines agent with name, type, risk_level, initial_capital\n   - Agent Types: swing, day_trading, scalping, long_term\n   - Risk Levels: conservative, moderate, aggressive\n   - Toggle: Enable/disable agent (active agents monitor markets)\n   - Agent Execution (Background):\n     * Monitors configured tickers\n     * Evaluates trading conditions\n     * Executes trades based on strategy\n     * Logs all actions\n\n6. **AI Model Integration:**\n   - Primary: GPT-4o (OpenAI) - Best for complex reasoning\n   - Alternative: GPT-3.5-turbo - Faster, cost-effective\n   - Model Selection: Via 'model' parameter\n   - Token Tracking: Input/output tokens logged for cost analysis\n   - Context Window: Full conversation history sent to AI\n\n7. **Capabilities Endpoint:**\n   - Returns available tools/commands\n   - Lists supported AI models\n   - Shows agent types and risk levels\n   - Provides API version info\n\n**DATA STRUCTURE:**\n- Conversations: id, user_id, ticker, context_mode, created_at\n- Messages: id, conversation_id, role (user/assistant), content, tool_calls, model_used, tokens\n- Agents: id, user_id, name, type, risk_level, initial_capital, enabled, created_at\n\n**TOOL CALLING SYSTEM:**\n- Intent Detection: Keyword-based + AI classification\n- Tool Registry: Available tools defined in capabilities\n- Execution: Tools called synchronously or queued\n- Results: Integrated into AI response\n- Metadata: tool_calls stored for audit trail\n\n**PERFORMANCE:**\n- Conversation caching for fast retrieval\n- Message pagination for long conversations\n- Background processing for heavy operations\n- Rate limiting on AI API calls\n- Token usage tracking for cost optimization"
+		},
+		{
+			"name": "System",
+			"item": [
+				{
+					"name": "List Jobs",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has data array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('data');",
+									"    pm.expect(jsonData.data).to.be.an('array');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/system/jobs?page[number]=1&page[size]=15",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"system",
+								"jobs"
+							],
+							"query": [
+								{
+									"key": "page[number]",
+									"value": "1",
+									"description": "Page number (JSON:API format)"
+								},
+								{
+									"key": "page[size]",
+									"value": "15",
+									"description": "Items per page (JSON:API format, max 100)"
+								},
+								{
+									"key": "filter[type]",
+									"value": "",
+									"description": "Filter by job type (e.g., data_sync, analysis_generation, news_aggregation, alert_monitoring, report_generation)",
+									"disabled": true
+								},
+								{
+									"key": "filter[status]",
+									"value": "",
+									"description": "Filter by job status (pending, running, completed, failed)",
+									"disabled": true
+								},
+								{
+									"key": "sort",
+									"value": "-created_at",
+									"description": "Sort field. Prefix with '-' for descending. Options: created_at, updated_at, started_at, completed_at",
+									"disabled": true
+								}
+							]
+						},
+						"description": "List all system job progress records with pagination and filtering support.\n\n**FILTERS:**\n- `filter[type]`: Filter by job type\n  - `data_sync`: Market data synchronization\n  - `analysis_generation`: AI insight generation\n  - `news_aggregation`: News fetching and processing\n  - `alert_monitoring`: Alert condition checking\n  - `report_generation`: User report creation\n\n- `filter[status]`: Filter by job status\n  - `pending`: Job is queued and waiting\n  - `running`: Job is currently executing\n  - `completed`: Job finished successfully\n  - `failed`: Job encountered an error\n\n**SORTING:**\n- Use `sort` parameter with field name. Prefix with `-` for descending order.\n- Available fields: `created_at`, `updated_at`, `started_at`, `completed_at`\n- Default: `-created_at` (newest first)\n- Examples: `sort=created_at`, `sort=-started_at`, `sort=completed_at`\n\n**PAGINATION:**\n- Use JSON:API format: `page[number]` and `page[size]`\n- Default: page 1, 15 items per page\n- Maximum: 100 items per page"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Job Progress",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/system/jobs/{{job_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"system",
+								"jobs",
+								"{{job_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Stream Job Progress (SSE)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "text/event-stream"
+							},
+							{
+								"key": "Cache-Control",
+								"value": "no-cache"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/system/jobs/{{job_id}}/stream",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"system",
+								"jobs",
+								"{{job_id}}",
+								"stream"
+							]
+						},
+						"description": "Stream job progress updates via Server-Sent Events (SSE). This endpoint provides real-time updates of job progress, including status changes, progress percentage, and metadata. The stream automatically closes when the job is completed or failed, or after 5 minutes (timeout).\n\n**HOW IT WORKS:**\n- Establishes a persistent HTTP connection\n- Sends initial job state immediately\n- Polls database every second for updates\n- Sends SSE events when progress changes\n- Format: `data: {json_object}\\n\\n`\n- Closes when job status is 'completed' or 'failed'\n\n**SSE EVENT FORMAT:**\n```\ndata: {\"id\":\"uuid\",\"progress\":50,\"status\":\"processing\",\"metadata\":{...}}\n\n```\n\n**USAGE IN JAVASCRIPT:**\n```javascript\nconst eventSource = new EventSource('/api/v1/system/job-progress/{job_id}/stream');\neventSource.onmessage = (event) => {\n    const data = JSON.parse(event.data);\n    console.log('Progress:', data.progress, '%');\n    console.log('Status:', data.status);\n};\neventSource.onerror = () => eventSource.close();\n```\n\n**NOTE:** Postman may not display SSE streams properly. Use a browser or dedicated SSE client for testing. The stream will show as a continuous response in Postman."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for system monitoring and job management. This module provides access to background job status and progress tracking. Users can monitor the status of long-running operations such as data synchronization, analysis generation, and bulk operations. Supports filtering jobs by type and status, and provides detailed progress information including completion percentage, estimated time remaining, and error details if applicable. Useful for tracking asynchronous operations and debugging system processes.\n\n**PROCESS FLOW & ARCHITECTURE:**\n\n1. **Job Queue System:**\n   - Uses Laravel Queue system (database/redis driver)\n   - Jobs dispatched for: data sync, analysis generation, bulk operations\n   - Job Types:\n     * data_sync: Market data synchronization\n     * analysis_generation: AI insight generation\n     * news_aggregation: News fetching and processing\n     * alert_monitoring: Alert condition checking\n     * report_generation: User report creation\n\n2. **Job Progress Tracking:**\n   - Each job has unique ID (UUID)\n   - Status States: pending → processing → completed/failed\n   - Progress Tracking:\n     * percentage: 0-100% completion\n     * current_step: Current operation name\n     * total_steps: Total operations count\n     * estimated_time_remaining: Calculated ETA\n   - Metadata: job_type, started_at, completed_at, error_message\n\n3. **Job Monitoring Flow:**\n   - List Jobs: Returns user's jobs with filters\n     * Filter by type: data_sync, analysis_generation, etc.\n     * Filter by status: pending, processing, completed, failed\n     * Sort by: created_at (newest first)\n   - Get Job: Returns detailed job information\n     * Includes: progress, steps, errors, result data\n     * Real-time updates: Status changes reflected immediately\n\n4. **Background Processing:**\n   - Queue Workers: Process jobs asynchronously\n   - Retry Logic: Failed jobs retried (max 3 attempts)\n   - Timeout Handling: Long-running jobs have timeouts\n   - Error Handling: Errors logged, job marked as failed\n   - Result Storage: Job results stored for retrieval\n\n5. **Job Lifecycle:**\n   - Created: Job dispatched to queue\n   - Queued: Waiting in queue for worker\n   - Processing: Worker picked up job, executing\n   - Progress Updates: Job updates progress during execution\n   - Completed: Job finished successfully, result available\n   - Failed: Job encountered error, can retry\n\n6. **Use Cases:**\n   - Track analysis generation progress\n   - Monitor data synchronization status\n   - Debug failed operations\n   - Estimate completion time for long operations\n   - Audit trail of system operations\n\n**JOB TYPES DETAILS:**\n- data_sync: Syncs ticker data from external APIs, updates prices\n- analysis_generation: Generates AI insights, can take 30-60 seconds\n- news_aggregation: Fetches and processes news articles\n- alert_monitoring: Checks alert conditions, triggers notifications\n- report_generation: Creates user reports (portfolio, performance)\n\n**PERFORMANCE:**\n- Indexed on user_id, type, status for fast queries\n- Pagination for job lists\n- Real-time updates via polling or WebSocket\n- Job result caching\n- Cleanup: Old completed jobs archived"
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{token}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "https://workupcloud-trading-app.test/api/v1",
+			"type": "string"
+		},
+		{
+			"key": "ticker_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "watchlist_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "conversation_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "alert_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "insight_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "news_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "agent_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "job_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "analysis_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "symbol",
+			"value": "TSLA",
+			"type": "string",
+			"description": {
+				"content": "Stock symbol (e.g., TSLA, AAPL, NVDA)",
+				"type": "text/plain"
+			}
+		}
+	]
+}

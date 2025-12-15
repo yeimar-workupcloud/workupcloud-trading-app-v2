@@ -1,0 +1,16 @@
+Laravel\Mcp\Response Object
+(
+    [content:protected] => Laravel\Mcp\Server\Content\Text Object
+        (
+            [text:protected] => No active price alerts found.
+            [meta:protected] => 
+        )
+
+    [role:protected] => Laravel\Mcp\Enums\Role Enum:string
+        (
+            [name] => User
+            [value] => user
+        )
+
+    [isError:protected] => 
+)
